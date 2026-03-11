@@ -1,0 +1,26 @@
+CREATE TABLE usuarios(
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR(100),
+email VARCHAR(100),
+senha VARCHAR(255)
+);
+
+CREATE TABLE cursos(
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR(100)
+);
+
+CREATE TABLE topicos(
+id BIGINT AUTO_INCREMENT PRIMARY KEY,
+titulo VARCHAR(255) NOT NULL,
+mensagem TEXT NOT NULL,
+data_criacao DATETIME,
+estado VARCHAR(50),
+
+autor_id BIGINT,
+curso_id BIGINT,
+
+FOREIGN KEY (autor_id) REFERENCES usuarios(id),
+FOREIGN KEY (curso_id) REFERENCES cursos(id)
+);
+
